@@ -1,0 +1,81 @@
+import { useState } from "react";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Search } from "lucide-react";
+
+export default function ScootyDashboard() {
+  const [search, setSearch] = useState("");
+
+  const scooties = [
+    {
+      id: 1,
+      name: "Honda Activa 6G",
+      price: "₹75,000",
+      image: "https://i.ibb.co/hVMkt4D/activa.jpg",
+      mileage: "50 kmpl",
+    },
+    {
+      id: 2,
+      name: "TVS Jupiter",
+      price: "₹72,000",
+      image: "https://i.ibb.co/9rtYQnW/jupiter.jpg",
+      mileage: "55 kmpl",
+    },
+    {
+      id: 3,
+      name: "Suzuki Access 125",
+      price: "₹80,000",
+      image: "https://i.ibb.co/JKLnC6H/access.jpg",
+      mileage: "52 kmpl",
+    },
+    {
+      id: 4,
+      name: "Yamaha Fascino",
+      price: "₹76,500",
+      image: "https://i.ibb.co/3FBc6xm/fascino.jpg",
+      mileage: "50 kmpl",
+    },
+  ];
+
+  const filteredScooties = scooties.filter((s) =>
+    s.name.toLowerCase().includes(search.toLowerCase())
+  );
+
+  return (
+    <div className="min-h-screen bg-gray-50 p-6">
+      <h1 className="text-3xl font-bold mb-6">Scooty Sales Dashboard</h1>
+
+      {/* Search Bar */}
+      <div className="flex items-center gap-2 mb-6 w-full max-w-md">
+        <Input
+          placeholder="Search scooty..."
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+        />
+        <Button variant="secondary">
+          <Search className="w-4 h-4" />
+        </Button>
+      </div>
+
+      {/* Scooty List */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {filteredScooties.map((scooty) => (
+          <Card key={scooty.id} className="rounded-2xl shadow-md hover:shadow-lg transition">
+            <img
+              src={scooty.image}
+              alt={scooty.name}
+              className="rounded-t-2xl h-48 w-full object-cover"
+            />
+            <CardContent className="p-4">
+              <h2 className="text-xl font-semibold">{scooty.name}</h2>
+              <p className="text-gray-600">Mileage: {scooty.mileage}</p>
+              <p className="text-lg font-bold text-green-600">{scooty.price}</p>
+              <Button className="w-full mt-3">Buy Now</Button>
+            </CardContent>
+          </Card>
+        ))}
+      </div>
+    </div>
+  );
+}
